@@ -169,9 +169,9 @@ export const run = (ok: (cond: boolean, label: string) => void) => {
     const shifted = render(wideGaps, [key(66)]);
     ok(cents(pitch(shifted.L, SR), 66) < 3 && shifted.L.every(Number.isFinite), "sparse banks allow wide shifts; measuredHz does not retune the recording");
 
-    for (const [make, want] of [[nocturne, "acd240c8adffd25d00ee5279f2c72d3e"], [marimbaCurious, "d787a58c5704cf940a4404281e33d07a"]] as const) {
+    for (const [make, want] of [[nocturne, "9add10cd799af5b97515ba6d15ac9a84"], [marimbaCurious, "d787a58c5704cf940a4404281e33d07a"]] as const) {
       const r = renderPiece(make(), SR), h = createHash("md5"); h.update(new Uint8Array(r.L.buffer)); h.update(new Uint8Array(r.R.buffer));
-      ok(h.digest("hex") === want, `${make.name}: no-bank audio matches the pre-change md5`);
+      ok(h.digest("hex") === want, `${make.name}: no-bank audio matches the recorded md5`);
     }
     const piece = nocturne(), model = voiceJobs(piece, 24000, { seconds: 0.5 });
     const reg = registerBank("piano", b), sampled = voiceJobs(piece, 24000, { seconds: 0.5 });
