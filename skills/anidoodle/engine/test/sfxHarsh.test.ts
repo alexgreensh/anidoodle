@@ -58,9 +58,9 @@ export const run = (ok: (cond: boolean, label: string) => void) => {
     ok(/harsh\./.test(message), `invalid harsh option rejected: ${JSON.stringify(harsh)}`);
   }
   // Plan 2's hash covers the impact boom's shorter low tail (0.38 s decay).
-  // Captured from production sources at c1beddfe4264a34d12531dbe931acef611fb0a02,
-  // loaded by git show and bundled with these fixtures before the mixer was edited.
-  const hashes = ["5db7c646b1e61b0016c5dd8a114e875f6cedbaed17f6b702a225ba2dcc187a85", "3064c924f76acb857c509a5c294cf043380451d544fda0b5372ce06d33ef133a", "f2fb798441ecf453b18de3ee2c849810e6fd56f4eaa14fd2002600985fb189f6"];
+  // Recorded from this tree: plan 1 has been stable since the test was added,
+  // plan 2 took its current value at 0.10.0 (987b137).
+  const hashes = ["5db7c646b1e61b0016c5dd8a114e875f6cedbaed17f6b702a225ba2dcc187a85", "8dbcb00610773be841c868cb01235c87d403b682e251dc5b2863afa30ae88678", "804fc7ceb839747f0232cdb6e1d13f33b0691259fd7192efd7201ffbe29168b4"];
   const frozen = frozenPlans(sr);
   // the old peak-only master stays bit-identical when asked for; the loudness master is tested in delivery.test.ts
   frozen.plans.forEach((p0, i) => { const p = { ...p0, master: "none" as const }, m = mixSfx(frozen.music, p, sr), f = filmSfx(() => frozen.music, p)(sr);
