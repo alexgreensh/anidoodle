@@ -1,0 +1,23 @@
+name: Directory edition
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  directory-edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: The checker can fail
+        run: python3 scripts/check-directory-edition.py --self-test
+      - name: directory/anidoodle matches the skill (rebuild gives no diff)
+        shell: bash
+        run: |
+          python3 scripts/build-directory-edition.py
+          git add -A directory/anidoodle
+          git diff --cached --exit-code --stat -- directory/anidoodle || { echo "directory/anidoodle is stale: run scripts/build-directory-edition.py and commit"; exit 1; }
+      - name: Directory rules (text only, 500 KiB, no install or credential text)
+        run: python3 scripts/check-directory-edition.py directory/anidoodle
