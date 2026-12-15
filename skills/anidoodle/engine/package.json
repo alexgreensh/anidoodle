@@ -9,11 +9,12 @@
     "gate": "node tools/gate.mjs",
     "emit": "node tools/emit.mjs",
     "render": "node tools/render.mjs",
-    "test": "node tools/test.mjs && node tools/sfx-audit-unit.mjs && node tools/sfx-physics-unit.mjs && node tools/sfx-models-unit.mjs && node tools/sfx-typing-real-unit.mjs && node tools/sfx-legacy-unit.mjs"
+    "test": "node tools/test.mjs && node tools/sfx-audit-unit.mjs && node tools/sfx-physics-unit.mjs && node tools/sfx-models-unit.mjs && node tools/sfx-typing-real-unit.mjs && node tools/sfx-legacy-unit.mjs && node --test test/openai-narration.test.mjs"
   },
   "dependencies": {
     "esbuild": "0.25.12",
-    "three": "0.170.0"
+    "three": "0.170.0",
+    "ws": "8.23.2"
   },
   "devDependencies": {
     "playwright-core": "1.63.0",
