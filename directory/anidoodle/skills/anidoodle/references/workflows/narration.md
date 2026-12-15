@@ -72,6 +72,13 @@ show, or a file. `node tools/narrate.mjs providers` lists what this machine can 
 The kokoro, openai and elevenlabs modules have not yet been run against the real service: make one
 line and `check` it before voicing a whole script.
 
+OpenAI takes now use Realtime with `gpt-realtime-2.1-mini` by default. Existing Speech API model IDs
+(`tts-1`, `tts-1-hd`, and `gpt-4o-mini-tts` including its dated versions) use the new default on the
+next uncached take. Reinstall the engine dependencies if upgrading an existing engine. For new takes,
+choose a different voice if you used `fable`, `nova`, or `onyx`; OpenAI Realtime does not offer them.
+Cached takes still work without a key and are not replaced unless you rerender them. Run `check` on
+new takes: Realtime is prompted to read verbatim but can still change words.
+
 ## The commands
 
 ```bash
